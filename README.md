@@ -1,41 +1,165 @@
-# 🔊 Sound Classification
+# 🔊 Audio Classification Using Machine Learning
 
-A project that recognizes sounds (dog bark, siren, rain, clapping...) from audio files.
+## 📌 Project Overview
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/souharached9-droid/classification-sons/blob/main/Classification_Sons.ipynb)
+This project aims to develop an intelligent system capable of automatically recognizing and classifying environmental sounds from audio files.
 
-## What it does
+The main idea is to extract meaningful features from audio signals and use them as input for a Machine Learning algorithm to distinguish between different sound categories.
 
-You give the program a 5-second sound, and it tells you what kind of sound it is.
+The project uses the **ESC-10 dataset**, a subset of ESC-50, containing different types of environmental sounds.
 
-## Dataset
+## 🎯 Project Objectives
 
-[ESC-50](https://github.com/karoldvl/ESC-50): 2,000 short audio clips in 50 categories. The notebook downloads it automatically.
+- Understand and analyze audio signals.
+- Load and preprocess audio files.
+- Visualize audio signals using waveforms and spectrograms.
+- Extract relevant audio features using MFCCs.
+- Prepare audio data for automatic classification.
+- Explore Machine Learning algorithms for sound recognition.
 
-## How it works
+## 📂 Dataset
 
-1. **Prepare the audio**: mono, 22,050 Hz, 5 seconds
-2. **Model 1 (SVM)**: uses MFCC features of the sound
-3. **Model 2 (CNN)**: uses a Mel-spectrogram (an image of the sound)
-4. **Evaluation**: 5-fold cross-validation
-5. **Web app**: built with Gradio, you upload a sound and see the prediction
+**ESC-10 – Environmental Sound Classification**
 
-## Results
+ESC-10 is a subset of the ESC-50 environmental sound dataset.
 
-| Model | Accuracy |
-|-------|----------|
-| SVM | XX % |
-| CNN | XX % |
+It contains:
+- 10 different sound categories.
+- 400 audio recordings.
+- 40 audio samples per category.
+- WAV audio files.
 
-## How to run
+Dataset source: [ESC-50 – GitHub Repository](https://github.com/karoldvl/ESC-50)
 
-1. Click the **Open in Colab** button above
-2. Click **Runtime → Run all**
+## 🛠️ Technologies and Libraries
 
-## Tools used
+| Technology | Purpose |
+|---|---|
+| Python | Programming language |
+| NumPy | Numerical operations |
+| Pandas | Data manipulation |
+| Librosa | Audio processing and analysis |
+| Matplotlib | Data visualization |
+| Seaborn | Statistical visualization |
+| Scikit-learn | Machine Learning and classification |
+| Joblib | Model serialization |
 
-Python, librosa, scikit-learn, TensorFlow/Keras, Gradio
+## ⚙️ Project Workflow
 
-## Author
+### 1. Dataset Loading
 
-souharached9-droid
+- Download the ESC-50 dataset.
+- Select the audio files belonging to the ESC-10 categories.
+- Load the corresponding metadata.
+
+### 2. Audio Analysis and Visualization
+
+Audio signals are analyzed and visualized through:
+
+- Audio playback.
+- Waveform visualization.
+- Spectrogram generation to analyze frequency components.
+
+### 3. Audio Preprocessing
+
+Each audio file undergoes several preprocessing operations:
+
+- Conversion to mono.
+- Resampling to 22,050 Hz.
+- Duration standardization to 5 seconds.
+- Amplitude normalization.
+
+These operations ensure that all audio signals have a consistent format and duration.
+
+### 4. Feature Extraction Using MFCC
+
+Audio features are extracted using **Mel-Frequency Cepstral Coefficients (MFCCs)**.
+
+The project uses:
+
+- 40 MFCC coefficients.
+- Delta MFCCs to capture first-order variations.
+- Delta-Delta MFCCs to capture second-order variations.
+
+For each group of coefficients, two statistical measurements are calculated:
+
+- Mean.
+- Standard deviation.
+
+This results in a feature vector containing **240 features per audio file**, representing important characteristics of the audio signal.
+
+## 🧠 Machine Learning Approach
+
+The extracted audio features are prepared for an automatic sound classification task.
+
+The Scikit-learn library is imported, and the **Support Vector Machine (SVM)** algorithm is considered for classification.
+
+The planned next steps include:
+
+- Splitting the dataset into training and testing sets.
+- Training the SVM classifier.
+- Predicting sound categories from audio features.
+- Evaluating model performance using accuracy, classification reports, and confusion matrices.
+- Saving the trained model.
+
+*Note: Model training and evaluation have not yet been implemented in the current notebook.*
+
+## 📁 Project Structure
+
+```text
+Classification-Sons/
+│
+├── Classification_Sons.ipynb
+│
+├── README.md
+│
+└── Dataset/
+    └── ESC-50/
+        ├── audio/
+        └── meta/
+            └── esc50.csv
+```
+
+The dataset is automatically downloaded from GitHub when the notebook is executed.
+
+## 🚀 Installation and Usage
+
+### Requirements
+
+- Python 3.x
+- Jupyter Notebook or Google Colab
+
+### Install Dependencies
+
+```bash
+pip install numpy pandas librosa matplotlib seaborn scikit-learn joblib
+```
+
+### Run the Project
+
+1. Clone this GitHub repository.
+2. Open `Classification_Sons.ipynb` using Jupyter Notebook or Google Colab.
+3. Execute the notebook cells in order.
+4. The ESC-50 dataset will be downloaded automatically.
+5. Explore the audio preprocessing and MFCC feature extraction steps.
+
+## 🔮 Future Improvements
+
+- Implement and evaluate the SVM classification model.
+- Experiment with different Machine Learning algorithms.
+- Compare classification performance across models.
+- Develop a user interface to upload audio files and predict their sound categories.
+- Explore Deep Learning approaches to improve sound recognition accuracy.
+
+## 👩‍💻 About the Project
+
+This project was developed as part of an academic learning project focused on audio signal processing and Machine Learning.
+
+**Domain:** Artificial Intelligence | Machine Learning | Audio Signal Processing
+
+**Programming Language:** Python
+
+---
+
+⭐ If you find this project interesting, feel free to explore the notebook and follow its development!
+
